@@ -725,9 +725,6 @@ def rewrite_transient_hls_manifest(event):
     expiration_epoc = calendar.timegm(expire_date.timetuple())
 
     logger.info(f"Bucket: {bucket}")
-    logger.info(f"Key Pair ID: {key_pair_id}")
-    logger.info(f"Policy: {policy_64}")
-    logger.info(f"Signature: {signature_64}")
     logger.info(f"Expiration Time: {expiration_epoc}")
 
     # Read the HLS Manifest file and rewrite the content
@@ -763,7 +760,7 @@ def create_cloudfront_signed_url(
         else f"{object_location}?Expires={expiration_epoc}&Signature={signature_64}&Policy={policy_64}&Key-Pair-Id={key_pair_id}"
     )
 
-    logger.info(f"Signed URL: {response}")
+    logger.info(f"Signed URL generated for {object_location}")
     return response
 
 
@@ -1987,7 +1984,7 @@ def get_media_presigned_url(key, bucket, is_hls=False):
         raise ChaliceViewError(f"Unable to generate S3 pre-signed URL: {str(e)}")
 
     else:
-        logger.info(f"end get_media_presigned_url: {response}")
+        logger.info(f"end get_media_presigned_url for {key}")
         return response
 
 def validate_path_parameters(params: dict):

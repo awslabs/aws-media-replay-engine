@@ -165,7 +165,7 @@ def create_signed_url(s3_path):
             Params=params,
             ExpiresIn=expires,
         )
-        logger.info(f"Signed URL generated for s3://{bucket}/{objkey}")
+        logger.info(f"Signed URL generated for {objkey}")
         return url
     except Exception as e:
         logger.info(e)
